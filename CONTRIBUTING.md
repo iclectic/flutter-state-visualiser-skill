@@ -15,7 +15,7 @@ node flutter-state-visualiser/scripts/generate.mjs --gallery --out dist/index.ht
 (cd fixtures/flutter_probe && flutter pub get && flutter test)
 ```
 
-Run `node test/skill-discovery.mjs` with Codex installed to verify repo-local skill discovery and artifact generation. This test leaves the user's skills directory alone. After running `dart pub get` inside the bundled analyzer package and `flutter pub get` in the test fixture, run `node test/project-analysis.mjs` to check syntax and resolved source mapping.
+Run `node test/skill-discovery.mjs` with Codex installed or `node test/claude-skill-discovery.mjs` with Claude Code installed to check local discovery and HTML generation. Both checks use temporary workspaces and run without a model prompt. After running `dart pub get` inside the bundled analyser package and `flutter pub get` in the test fixture, run `node test/project-analysis.mjs` to check syntax and resolved source mapping.
 
 For browser automation, start an installed Chrome or Chromium with a disposable local profile.
 

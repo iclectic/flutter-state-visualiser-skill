@@ -43,23 +43,62 @@ You can export a diagram as SVG or the replay as JSON from **Options** in the ex
 
 The field guides cover declarative UI, lifecycle and same-frame reinsertion, inherited dependencies, repaint boundaries, stale async results, local builders, and Riverpod and Bloc subscriptions. [Project roadmap](docs/architecture.md#roadmap)
 
-## Install the skill in Codex
+## Install the skill
 
-From the repository root, copy the entire `flutter-state-visualiser` directory into your personal skills directory.
+The same skill folder works with Codex, Claude Code and Grok Build. Copy the whole folder so the agent has the visualisation engine and lab files. The agent's environment needs Node.js 22 or later to run the generator.
+
+### Codex and Grok Build
+
+Codex and both local Grok Build interfaces read `~/.agents/skills`. From this repository's root, copy the skill there once.
 
 ```sh
 mkdir -p ~/.agents/skills
 cp -R flutter-state-visualiser ~/.agents/skills/
 ```
 
-Start a new Codex session so it can discover the skill. Try one of these prompts.
+In Codex, use `$flutter-state-visualiser`. In the Grok Build Agents Window, type `/` and select the skill. You can also ask for it by name. [Codex skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Grok Build skills](https://docs.grok.com/build/agents-window/skills)
 
-- “Use $flutter-state-visualiser to show me what happens when setState runs twice before a frame. Let me predict the rebuild count.”
-- “Use $flutter-state-visualiser to compare context.watch, context.read and context.select when count and username change independently.”
-- “Use $flutter-state-visualiser to inspect the key problem in lib/cart.dart and generate a lab using actual source lines.”
-- “Use $flutter-state-visualiser to turn my capture.json into a replay with the original runtime timestamps.”
+### Claude Code
 
-Agents that support the open Skill format can load the skill and use the same generator. Where you install it and how the agent discovers it depend on the agent. [Skill entry point](flutter-state-visualiser/SKILL.md)
+For your own projects, copy the skill into `~/.claude/skills` from this repository's root.
+
+```sh
+mkdir -p ~/.claude/skills
+cp -R flutter-state-visualiser ~/.claude/skills/
+```
+
+Open Claude Code in the Flutter project you want to explore and invoke `/flutter-state-visualiser`. To share the skill with a team through a repository, place the same folder under that project's `.claude/skills/`. [Claude Code skills](https://code.claude.com/docs/en/skills)
+
+### Claude web and desktop chat
+
+When **Create and edit files** is enabled, you can upload the skill as a ZIP. Run these commands from this repository's root to package the skill from the checked-out commit.
+
+```sh
+mkdir -p dist
+git archive --format=zip --output=dist/flutter-state-visualiser.zip HEAD flutter-state-visualiser
+```
+
+In Claude, open **Customize > Skills**, choose **Create skill**, then **Upload a skill**. Upload `dist/flutter-state-visualiser.zip` and enable it. Ask Claude for a downloadable HTML replay and provide any source files or recordings you want it to use. Generation depends on Node.js being available in the session. [Custom skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+### Cursor
+
+In versions of Cursor with Agent Skills, copy the same folder into `~/.cursor/skills` and select it from the Agent chat slash menu. [Cursor's Agent Skills announcement](https://prod.cursor.com/changelog/2-4#skills)
+
+```sh
+mkdir -p ~/.cursor/skills
+cp -R flutter-state-visualiser ~/.cursor/skills/
+```
+
+### Try it
+
+Ask for Flutter State Visualiser by name, or select the skill and try one of these prompts.
+
+- “Show me what happens when setState runs twice before a frame. Let me predict the rebuild count.”
+- “Compare context.watch, context.read and context.select when count and username change independently.”
+- “Inspect the key problem in lib/cart.dart and generate a lab using the original source lines.”
+- “Turn my capture.json into a replay with the original runtime timestamps.”
+
+[Skill entry point](flutter-state-visualiser/SKILL.md)
 
 ## Bring your own code or recording
 
