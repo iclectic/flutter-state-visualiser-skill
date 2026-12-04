@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "recorded-counter",
+  "title": "Recorded Counter Widget Test",
+  "summary": "Inspect two observations taken before and after a Flutter widget test pump.",
+  "metadata": {
+    "platform": "macos",
+    "flutter": "3.47.8",
+    "capture": "CounterState.build counter, widget test finder and a monotonic Stopwatch",
+    "scope": "One local widget test. Probe timestamps mark observation order and do not measure frame performance."
+  },
+  "lanes": [
+    {
+      "id": "test",
+      "title": "Observed test scope"
+    }
+  ],
+  "initial": {
+    "nodes": [
+      {
+        "id": "counter",
+        "lane": "test",
+        "row": 0,
+        "kind": "state",
+        "label": "CounterState",
+        "detail": "Widget test probe for the selected Counter."
+      }
+    ],
+    "facts": {
+      "In memory": 0,
+      "On screen": "Count: 0",
+      "Build calls since baseline": 0
+    }
+  },
+  "intro": {
+    "kind": "setup",
+    "title": "Initial widget test mount",
+    "text": {
+      "beginner": "The clock starts after initial mounting. This baseline comes from the widget test setup.",
+      "developer": "The clock starts after initial mounting. This baseline comes from the widget test setup.",
+      "internals": "The clock starts after initial mounting. This baseline comes from the widget test setup."
+    }
+  },
+  "events": [
+    {
+      "kind": "observation",
+      "title": "After both callbacks",
+      "timestampUs": 2336,
+      "text": {
+        "beginner": "Both mutations returned. The widget test still found Count: 0.",
+        "developer": "Both mutations returned. The widget test still found Count: 0.",
+        "internals": "Both mutations returned. The widget test still found Count: 0."
+      },
+      "focus": "counter",
+      "facts": {
+        "In memory": 2,
+        "On screen": "Count: 0",
+        "Build calls since baseline": 0
+      }
+    },
+    {
+      "kind": "observation",
+      "title": "After the next test pump",
+      "timestampUs": 5084,
+      "text": {
+        "beginner": "The test found Count: 2 and observed one additional CounterState.build call.",
+        "developer": "The test found Count: 2 and observed one additional CounterState.build call.",
+        "internals": "The test found Count: 2 and observed one additional CounterState.build call."
+      },
+      "focus": "counter",
+      "facts": {
+        "In memory": 2,
+        "On screen": "Count: 2",
+        "Build calls since baseline": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+dist/
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+node_modules/
+.DS_Store

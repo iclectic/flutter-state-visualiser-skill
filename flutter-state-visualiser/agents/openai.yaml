@@ -1,0 +1,3 @@
+interface:
+  display_name: "Flutter State Visualiser"
+  short_description: "Generate offline interactive Flutter state labs"

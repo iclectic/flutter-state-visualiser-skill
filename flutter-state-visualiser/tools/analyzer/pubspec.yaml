@@ -1,0 +1,8 @@
+name: flutter_state_source_scan
+publish_to: none
+environment:
+  sdk: ^3.9.0
+dependencies:
+  analyzer: 10.1.0
+  path: ^1.9.1
+  yaml: ^3.1.3

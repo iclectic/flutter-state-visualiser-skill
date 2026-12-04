@@ -1,0 +1,45 @@
+{
+  "id": "toggle-source-example",
+  "title": "Follow ToggleState.flip",
+  "summary": "Map an example Dart callback to the State that owns the flag.",
+  "evidence": "inferred",
+  "provenance": "Based on the illustrative Dart excerpt. The calling widget and runtime timing were not observed.",
+  "lanes": [
+    { "id": "source", "title": "Dart source", "detail": "Callback and owner" },
+    { "id": "framework", "title": "Framework", "detail": "Expected work" }
+  ],
+  "files": [
+    { "name": "toggle.dart", "path": "lib/toggle.dart", "startLine": 14,
+      "content": "class ToggleState extends State<Toggle> {\n  bool enabled = false;\n  void flip() => setState(() => enabled = !enabled);\n}" }
+  ],
+  "initial": {
+    "nodes": [
+      { "id": "owner", "lane": "source", "row": 0, "kind": "state", "label": "ToggleState",
+        "detail": "Owns the enabled flag", "ref": { "file": 0, "line": 2 } },
+      { "id": "element", "lane": "framework", "row": 0, "kind": "element", "label": "StatefulElement",
+        "detail": "The expected live owner of ToggleState" }
+    ],
+    "edges": [{ "from": "element", "to": "owner", "kind": "ownership" }],
+    "facts": { "Enabled": false }
+  },
+  "intro": {
+    "kind": "setup", "title": "Assume the State is mounted",
+    "text": { "beginner": "The switch starts off.", "developer": "The baseline assumes a mounted State with its initial flag.", "internals": "Element identity is conceptual. No instrumentation was supplied." }
+  },
+  "actions": [{
+    "id": "flip", "title": "Invoke flip",
+    "steps": [{
+      "kind": "state", "title": "Invert enabled",
+      "text": { "beginner": "The switch changes in memory.", "developer": "The setter closure runs immediately.", "internals": "State.setState invokes the closure before markNeedsBuild." },
+      "focus": "owner", "ref": { "file": 0, "line": 3 },
+      "patch": { "owner": { "status": "updated" } },
+      "facts": { "Enabled": true }
+    }, {
+      "kind": "schedule", "title": "Mark the owner dirty",
+      "text": { "beginner": "Flutter remembers that this part needs updating.", "developer": "The State requests a build from its owning Element.", "internals": "The active StatefulElement enters the dirty build scope if it was not already dirty." },
+      "focus": "element", "ref": { "file": 0, "line": 3 },
+      "patch": { "element": { "status": "dirty" } }
+    }]
+  }],
+  "sources": [{ "title": "State.setState", "url": "https://api.flutter.dev/flutter/widgets/State/setState.html" }]
+}

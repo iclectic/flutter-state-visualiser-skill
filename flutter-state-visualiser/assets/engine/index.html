@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Flutter State Visualiser</title>
+  <style>/* STYLES */</style>
+  <!-- MODULES -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the lab</a>
+  <header class="top">
+    <a href="#" class="brand" aria-label="Flutter State Visualiser gallery">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><path d="M6 16h5l3-8 4 14 3-6h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Flutter <b>State Visualiser</b></span>
+    </a>
+    <div class="top-actions">
+      <label class="mode-label"><span>Depth</span><select id="mode" aria-label="Learning depth"><option value="beginner">Beginner</option><option value="developer" selected>Developer</option><option value="internals">Framework internals</option></select></label>
+      <button id="theme" class="icon-button" title="Toggle theme" aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+      <button id="presentation" aria-pressed="false"><span data-icon="expand"></span><span class="presentation-label">Present</span></button>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="rail" class="rail">
+      <div class="rail-inner">
+        <div class="rail-guide"><span data-icon="book"></span> Scenario library</div>
+        <nav id="scenarios" aria-label="Scenario library"></nav>
+        <label class="mobile-scenarios"><span>Scenario</span><select id="mobile-scenario"></select></label>
+        <details class="rail-note">
+          <summary>How to use the lab</summary>
+          <p>Choose an experiment, then play or step. Select a node to inspect its identity and source.</p>
+          <p>Each experiment starts over from its stated baseline. Built-in labs are simulations.</p>
+        </details>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="hero">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="evidence"></span></div>
+        <h1 id="title">Flutter State Visualiser</h1>
+        <p id="summary"></p>
+      </header>
+      <section class="experiment" aria-label="Experiment controls">
+        <div class="experiment-controls">
+          <label class="experiment-field"><span id="action-label">Experiment</span><select id="action"></select></label>
+          <div id="inputs"></div>
+          <button id="run" class="primary"><span data-icon="play"></span><span id="run-label">Run experiment</span></button>
+          <button id="compare-toggle" aria-expanded="false" aria-controls="comparison"><span data-icon="split"></span> Compare</button>
+        </div>
+        <div id="reorder" hidden></div>
+      </section>
+      <div class="workspace">
+        <section class="panel graph-panel" aria-labelledby="diagram-title">
+          <div class="panel-head">
+            <h2 id="diagram-title"><span data-icon="layers"></span> Execution map</h2>
+            <div class="compact-actions">
+              <details class="menu" id="graph-options">
+                <summary aria-label="Diagram options">Options <span aria-hidden="true">⌄</span></summary>
+                <div class="menu-body">
+                  <div id="lanes-menu"></div>
+                  <label><input id="links" type="checkbox" checked> Relationship edges</label>
+                  <label><input id="collapse" type="checkbox"> Collapse selected subtree</label>
+                  <hr>
+                  <button id="export-svg">Download SVG</button>
+                  <button id="export-json">Download replay JSON</button>
+                  <button id="fullscreen">Fullscreen workspace</button>
+                </div>
+              </details>
+              <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+              <button class="icon-button zoom-level" id="zoom-reset" title="Reset zoom" aria-label="Reset zoom">100%</button>
+              <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div id="graph-view" class="graph-view" tabindex="0" aria-label="Execution map. Scroll or drag the empty canvas to pan when zoomed.">
+            <div id="graph"></div>
+          </div>
+          <div id="preview" hidden></div><div id="legend" class="legend" aria-label="Diagram legend"></div>
+        </section>
+        <section class="panel source-panel" aria-labelledby="source-title">
+          <div class="panel-head">
+            <h2 id="source-title"><span data-icon="code"></span> Source code</h2>
+            <div class="compact-actions">
+              <button id="code-toggle" class="icon-button" aria-controls="source-body" aria-label="Collapse source code" aria-expanded="true" title="Collapse source code">−</button>
+              <button id="copy" class="icon-button" aria-label="Copy source code" title="Copy source code"><span data-icon="copy"></span></button>
+            </div>
+          </div>
+          <div id="source-body">
+            <div id="file-tabs" class="file-tabs" role="group" aria-label="Source files"></div>
+            <div id="source-description" class="code-context"></div>
+            <div id="code" class="code" tabindex="0" aria-label="Dart source code"></div>
+          </div>
+        </section>
+        <section class="panel timeline-panel" aria-labelledby="timeline-title">
+          <div class="panel-head">
+            <h2 id="timeline-title"><span data-icon="timeline"></span> Execution timeline</h2>
+            <output id="position" for="seek"></output>
+          </div>
+          <div id="timeline-events" class="timeline-events" aria-label="Timeline steps"></div>
+          <label class="seek"><span class="sr-only">Seek to step</span><input id="seek" type="range" min="0" max="0" value="0"></label>
+          <div class="transport">
+            <div class="transport-buttons">
+              <button id="reset" class="icon-button" aria-label="Reset replay" title="Reset replay"><span data-icon="reset"></span></button>
+              <button id="prev" class="icon-button" aria-label="Previous step" title="Previous step"><span data-icon="previous"></span></button>
+              <button id="play" class="primary" title="Play replay"></button>
+              <button id="next" class="icon-button" aria-label="Next step" title="Next step"><span data-icon="next"></span></button>
+            </div>
+            <label class="speed"><span>Speed</span><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+          </div>
+        </section>
+        <section class="panel context-panel" aria-labelledby="context-title">
+          <div class="panel-head"><h2 id="context-title"><span data-icon="inspect"></span> Step inspector</h2></div>
+          <div id="explanation" class="explanation" aria-live="polite" aria-atomic="true"></div>
+          <div id="inspected" class="inspected"></div>
+        </section>
+      </div>
+      <section id="comparison" class="panel secondary" hidden></section>
+      <div class="lower">
+        <section class="panel secondary" id="state-panel" aria-label="Simulation state"></section>
+        <section class="panel secondary" id="activity-panel" aria-labelledby="activity-title">
+          <div class="panel-head"><h2 id="activity-title"><span data-icon="list"></span> Event log</h2>
+            <label><span class="sr-only">Filter events</span><select id="filter"></select></label>
+          </div>
+          <div id="log"></div>
+        </section>
+      </div>
+      <div id="learning" class="lower"></div>
+      <footer id="footer"></footer>
+    </main>
+  </div>
+  <div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>

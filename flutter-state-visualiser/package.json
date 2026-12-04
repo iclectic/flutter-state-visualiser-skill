@@ -1,0 +1,19 @@
+{
+  "name": "flutter-state-visualiser",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "imports": {
+    "#core": "./assets/engine/core.mjs",
+    "#model": "./assets/scenarios/model.mjs",
+    "#flutter": "./assets/scenarios/flutter.mjs",
+    "#reactive": "./assets/scenarios/reactive.mjs",
+    "#fieldnotes": "./assets/scenarios/fieldnotes.mjs",
+    "#catalog": "./assets/scenarios/index.mjs",
+    "#app": "./assets/engine/app.mjs",
+    "#diagram": "./assets/engine/diagram.mjs",
+    "#mechanisms": "./assets/scenarios/mechanisms.mjs"
+  }
+}
