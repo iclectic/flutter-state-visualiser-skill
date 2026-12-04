@@ -1,6 +1,6 @@
 # Skill evaluation cases
 
-Run these prompts in a clean session with the installed skill and the named materials. Score the chosen scope, artifact behavior, technical evidence, and output usability. Repository generator tests exercise the matching command-line routes. The Codex smoke test stages the package in a temporary workspace, checks local app-server discovery, and invokes the generator from the path Codex reports. Prompt-driven routing is a separate check.
+Run these prompts in a clean session with the installed skill and the named materials. Check the chosen scope, the replay behaviour and the evidence it uses. Repository tests exercise the matching command-line routes. The Codex and Claude Code smoke tests check local skill discovery and run the packaged generator without a model prompt. Use the prompts below to check model-driven routing in a signed-in session.
 
 | Prompt | Observable outcome |
 | --- | --- |
